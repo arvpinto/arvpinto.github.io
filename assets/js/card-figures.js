@@ -1304,115 +1304,278 @@
     }
   };
 
-  /* SciAscent: a phone cycling through the five suites of the app. */
-  var MODULES = ['Lab notebook', 'Literature hub', 'Workbench', 'Structure studio', 'Paper kit'];
+  /* SciAscent: the corners of the logo are the nodes of a graph. A light
+     climbs the route to the flask, the logo opens into the project map of
+     the app (mountains are projects, bubbles what belongs to them), a light
+     visits each project, and the nodes return to close the logo again. The
+     last frame joins the first one. Positions are in a 160 x 100 frame. */
+  var SCI = {
+    ridge: 'M27.32 57.8L39.6 66L44.8 58.4L50 66.2L55.2 58.4L60.4 66L72.68 57.8L77.36 65.6L87.3 50.34Q88.5 48.5 89.59 50.26L105.55 76Q108.65 81 102.65 81H19.4Q13.4 81 16.4 76Z',
+    cap: 'M43.6 13.5H56.4a2.6 2.6 0 0 1 0 5.2H56V30L69.2 52L60.4 60.2L55.2 52.6L50 60.4L44.8 52.6L39.6 60.2L30.8 52L44 30V18.7H43.6a2.6 2.6 0 0 1 0-5.2Z',
+    route: 'M55.91 81.8C57.14 81.39 58.63 80.94 59.61 80.58C60.27 80.34 60.73 80.15 61.26 79.92C61.76 79.7 62.33 79.42 62.71 79.21C62.97 79.07 63.15 78.96 63.36 78.82C63.57 78.68 63.77 78.54 63.96 78.38C64.15 78.23 64.34 78.07 64.51 77.89C64.69 77.71 64.85 77.51 65 77.3C65.15 77.08 65.29 76.85 65.39 76.6C65.5 76.35 65.58 76.07 65.62 75.79C65.66 75.51 65.67 75.2 65.64 74.92C65.61 74.64 65.54 74.36 65.44 74.09C65.34 73.82 65.2 73.54 65.04 73.3C64.88 73.06 64.68 72.83 64.47 72.63C64.27 72.44 64.06 72.29 63.84 72.14C63.62 71.99 63.39 71.86 63.16 71.74C62.93 71.62 62.74 71.53 62.45 71.42C62.03 71.26 61.42 71.07 60.89 70.93C60.34 70.78 59.77 70.67 59.19 70.56C58.6 70.45 58.18 70.39 57.37 70.28C55.73 70.07 51.5 69.69 49.92 69.5C49.19 69.41 48.87 69.38 48.31 69.29C47.69 69.19 46.8 69.01 46.37 68.9C46.16 68.85 46.06 68.82 45.9 68.76C45.73 68.7 45.55 68.61 45.37 68.53C45.44 68.45 45.51 68.36 45.59 68.28C45.68 68.19 45.75 68.14 45.9 68.02C46.29 67.73 47.46 67.01 48.01 66.59C48.4 66.29 48.68 66.05 48.95 65.78C49.18 65.55 49.38 65.29 49.54 65.09C49.65 64.94 49.72 64.86 49.82 64.7C49.97 64.47 50.18 64.07 50.3 63.82C50.39 63.64 50.43 63.53 50.5 63.33C50.6 63.04 50.75 62.55 50.82 62.24C50.87 62.01 50.9 61.88 50.93 61.64C50.98 61.29 51.03 60.69 51.05 60.32C51.06 60.05 51.05 59.86 51.05 59.63L48.95 59.57C48.92 59.97 48.91 60.39 48.86 60.76C48.81 61.1 48.75 61.42 48.67 61.72C48.6 62 48.52 62.24 48.4 62.5C48.27 62.8 48.06 63.15 47.89 63.4C47.76 63.59 47.65 63.71 47.5 63.87C47.31 64.06 47.07 64.28 46.83 64.46C46.59 64.64 46.37 64.78 46.08 64.96C45.69 65.2 45.1 65.5 44.7 65.76C44.38 65.97 44.1 66.16 43.86 66.37C43.65 66.55 43.49 66.72 43.33 66.92C43.17 67.13 43.01 67.39 42.9 67.61C42.81 67.79 42.75 67.92 42.71 68.11C42.66 68.33 42.62 68.59 42.64 68.83C42.66 69.09 42.73 69.37 42.83 69.61C42.93 69.84 43.08 70.06 43.24 70.24C43.39 70.42 43.57 70.57 43.75 70.7C43.93 70.83 44.12 70.94 44.31 71.04C44.5 71.14 44.67 71.22 44.91 71.32C45.27 71.46 45.74 71.63 46.26 71.77C46.94 71.95 47.63 72.09 48.64 72.28C50.41 72.61 54.16 73.09 55.97 73.41C57.03 73.6 57.7 73.72 58.5 73.91C59.22 74.09 60.01 74.3 60.55 74.5C60.92 74.64 61.24 74.79 61.47 74.92C61.63 75.01 61.72 75.09 61.84 75.18C61.66 75.3 61.51 75.43 61.3 75.55C61.03 75.7 60.7 75.86 60.36 76.01C59.97 76.18 59.53 76.34 59.07 76.5C58.57 76.67 58.09 76.82 57.48 76.99C56.68 77.22 55.87 77.43 54.66 77.73C52.48 78.27 47.84 79.3 45.45 79.88C43.92 80.25 42.81 80.53 41.69 80.83C40.77 81.07 40.03 81.3 39.2 81.53C39.23 81.62 39.26 81.71 39.29 81.8Z',
+    word: 'M143.84 0.7Q138.68 0.7 135 -1.16Q131.31 -3.02 128.76 -6.03L133.92 -11.02Q136.01 -8.58 138.59 -7.31Q141.17 -6.03 144.31 -6.03Q147.84 -6.03 149.64 -7.6Q151.44 -9.16 151.44 -11.72Q151.44 -13.11 150.95 -14.12Q150.45 -15.14 149.24 -15.83Q148.02 -16.53 145.93 -16.88L142.1 -17.46Q138.04 -18.1 135.34 -19.6Q132.65 -21.11 131.31 -23.55Q129.98 -25.98 129.98 -29.23Q129.98 -32.89 131.78 -35.55Q133.58 -38.22 136.85 -39.7Q140.13 -41.18 144.65 -41.18Q149.24 -41.18 152.66 -39.64Q156.08 -38.11 158.52 -35.21L153.3 -30.28Q151.79 -32.13 149.64 -33.29Q147.5 -34.45 144.25 -34.45Q141 -34.45 139.32 -33.21Q137.64 -31.96 137.64 -29.7Q137.64 -28.13 138.22 -27.14Q138.8 -26.16 140.07 -25.61Q141.35 -25.06 143.26 -24.65L147.03 -23.95Q151.15 -23.26 153.82 -21.75Q156.49 -20.24 157.76 -17.89Q159.04 -15.54 159.04 -12.18Q159.04 -8.35 157.27 -5.45Q155.5 -2.55 152.08 -0.93Q148.66 0.7 143.84 0.7ZM177.48 0.7Q170.75 0.7 167.13 -3.6Q163.5 -7.89 163.5 -15.2Q163.5 -22.45 167.13 -26.71Q170.75 -30.97 177.48 -30.97Q182.06 -30.97 185.05 -28.94Q188.04 -26.91 189.37 -23.32L183.28 -20.59Q182.76 -22.5 181.31 -23.75Q179.86 -25 177.48 -25Q174.41 -25 172.84 -23.05Q171.28 -21.11 171.28 -17.86V-12.35Q171.28 -9.22 172.84 -7.25Q174.41 -5.28 177.48 -5.28Q180.09 -5.28 181.57 -6.64Q183.05 -8 183.86 -10.03L189.55 -7.31Q188.1 -3.31 184.99 -1.3Q181.89 0.7 177.48 0.7ZM198.3 -34.68Q196.04 -34.68 195 -35.76Q193.95 -36.83 193.95 -38.4V-39.56Q193.95 -41.18 195 -42.22Q196.04 -43.27 198.3 -43.27Q200.57 -43.27 201.61 -42.22Q202.65 -41.18 202.65 -39.56V-38.4Q202.65 -36.83 201.61 -35.76Q200.57 -34.68 198.3 -34.68ZM194.59 0V-30.28H202.02V0ZM242.09 0H236.99L232.93 -11.95H216.57L212.51 0H207.58L221.74 -40.48H227.94ZM231.71 -16.24 226.61 -30.91 224.87 -35.96H224.58L222.84 -30.91L217.73 -16.24ZM256.65 0.7Q252.53 0.7 249.69 -0.9Q246.85 -2.49 244.82 -5.16L248.13 -7.83Q249.87 -5.68 252.01 -4.47Q254.16 -3.25 257 -3.25Q259.96 -3.25 261.61 -4.52Q263.26 -5.8 263.26 -8.12Q263.26 -9.86 262.13 -11.14Q261 -12.41 258.04 -12.82L255.67 -13.17Q252.94 -13.57 250.74 -14.53Q248.53 -15.49 247.29 -17.26Q246.04 -19.02 246.04 -21.81Q246.04 -26.27 249.08 -28.45Q252.13 -30.62 256.71 -30.62Q259.15 -30.62 261.03 -30.04Q262.92 -29.46 264.42 -28.39Q265.93 -27.32 267.15 -25.81L264.08 -23.03Q263.09 -24.42 261.18 -25.55Q259.26 -26.68 256.36 -26.68Q253.52 -26.68 252.01 -25.43Q250.5 -24.19 250.5 -22.04Q250.5 -19.89 251.98 -18.88Q253.46 -17.86 256.25 -17.4L258.57 -17.05Q263.55 -16.3 265.64 -14.18Q267.73 -12.06 267.73 -8.64Q267.73 -5.74 266.4 -3.65Q265.06 -1.57 262.57 -0.43Q260.07 0.7 256.65 0.7ZM286.35 0.7Q280.03 0.7 276.52 -3.54Q273.01 -7.77 273.01 -14.96Q273.01 -22.16 276.52 -26.39Q280.03 -30.62 286.35 -30.62Q290.81 -30.62 293.54 -28.65Q296.27 -26.68 297.54 -23.61L293.66 -21.63Q292.84 -23.95 290.96 -25.23Q289.07 -26.51 286.35 -26.51Q282.23 -26.51 280.11 -23.98Q278 -21.46 278 -17.52V-12.41Q278 -8.53 280.11 -5.97Q282.23 -3.42 286.35 -3.42Q289.19 -3.42 291.22 -4.76Q293.25 -6.09 294.47 -8.64L297.83 -6.38Q296.38 -3.19 293.51 -1.25Q290.64 0.7 286.35 0.7ZM314.94 0.7Q310.88 0.7 307.87 -1.25Q304.85 -3.19 303.17 -6.7Q301.49 -10.21 301.49 -14.96Q301.49 -19.72 303.17 -23.23Q304.85 -26.74 307.87 -28.68Q310.88 -30.62 314.94 -30.62Q318.94 -30.62 321.84 -28.74Q324.74 -26.85 326.31 -23.55Q327.88 -20.24 327.88 -16.01V-13.8H306.36V-12.41Q306.36 -8.53 308.71 -5.95Q311.06 -3.36 315.23 -3.36Q318.07 -3.36 320.19 -4.7Q322.31 -6.03 323.47 -8.53L326.77 -6.15Q325.32 -3.13 322.25 -1.22Q319.18 0.7 314.94 0.7ZM314.94 -26.74Q312.45 -26.74 310.5 -25.58Q308.56 -24.42 307.46 -22.36Q306.36 -20.3 306.36 -17.69V-17.28H322.89V-17.92Q322.89 -20.59 321.9 -22.56Q320.92 -24.53 319.12 -25.64Q317.32 -26.74 314.94 -26.74ZM339.48 0H334.84V-29.93H339.48V-25.06H339.71Q340.81 -27.61 342.81 -29.12Q344.81 -30.62 348.18 -30.62Q352.82 -30.62 355.51 -27.64Q358.21 -24.65 358.21 -19.2V0H353.57V-18.39Q353.57 -22.39 351.86 -24.42Q350.15 -26.45 346.78 -26.45Q344.93 -26.45 343.25 -25.84Q341.56 -25.23 340.52 -23.95Q339.48 -22.68 339.48 -20.76ZM379.5 0H373.7Q371.32 0 370.04 -1.39Q368.77 -2.78 368.77 -4.93V-25.87H363.84V-29.93H366.62Q368.13 -29.93 368.68 -30.54Q369.23 -31.15 369.23 -32.65V-38.22H373.41V-29.93H379.96V-25.87H373.41V-4.06H379.5Z',
+    // middle line of the route, from the foot of the mountains to the flask
+    climb: [[48, 81], [55, 79], [61.6, 76.9], [64, 75], [61.5, 72.5], [54.5, 71.2], [47, 70], [43.8, 68.4], [46.4, 65.7], [49.2, 63], [50, 59.6], [50, 48]],
+    trail: 'M-.131 1.173L-.047 1.094L0.046 1.028L0.146 0.97L0.374 0.851L0.484 0.78L0.53 0.738L0.567 0.687L0.587 0.625L0.59 0.591L0.577 0.524L0.543 0.458L0.489 0.408L0.424 0.374L0.272 0.334L-.168 0.271L-.225 0.255L-.282 0.227L-.297 0.209L-.301 0.189L-.288 0.142L-.265 0.107L-.184 0.023L-.167 -.011L-.156 -.053L-.155 -.121L-.225 -.119L-.229 -.065L-.243 -.026L-.341 0.069L-.364 0.104L-.382 0.15L-.389 0.214L-.38 0.245L-.343 0.297L-.29 0.332L-.192 0.369L0.209 0.447L0.345 0.485L0.394 0.507L0.424 0.53L0.437 0.55L0.445 0.581L0.444 0.6L0.431 0.625L0.374 0.671L-.047 0.871L-.161 0.941L-.269 1.027Z',
+    // kinds of bubble, in the colours of the app: [dark mode, light mode]
+    kinds: { log: ['#7C9CFF', '#4A6BE0'], pipe: ['#34E3D3', '#0E9C92'], prot: ['#43F5A0', '#12995A'], idea: ['#B98CFF', '#8550DB'],
+             hpc: ['#FF9A4D', '#D9681A'], stock: ['#FFD23F', '#BC8A00'], assay: ['#FF6FCB', '#CF2E94'], paper: ['#5CC8FF', '#1583C4'] },
+    // name, place, corner of the logo, then the bubbles: kind, angle, distance, corner of the logo
+    hubs: [
+      ['Cutinase QM/MM', 31, 32, [27.3, 57.8], [['log', 206, 17, [15, 79.5]], ['log', 238, 17, [30.8, 52]], ['log', 270, 17, [44, 30]], ['idea', 302, 17, [43.6, 13.5]], ['pipe', 334, 17, [44, 19]], ['hpc', 175, 17, [22, 67]]]],
+      ['Esterase kinetics', 129, 32, [88.5, 49.5], [['assay', 206, 17, [69.2, 52]], ['prot', 238, 17, [56, 30]], ['log', 270, 17, [56.4, 13.5]], ['log', 304, 17, [56, 19]], ['idea', 334, 17, [98, 64]], ['stock', 5, 17, [107, 79.5]]]],
+      ['Lipase MD', 40, 70, [44.8, 58.4], [['pipe', 172, 16, [39.6, 66]], ['log', 208, 15, [39.6, 60.2]], ['paper', 6, 16, [50, 66.2]]]],
+      ['PET models', 120, 70, [72.7, 57.8], [['paper', 174, 16, [55.2, 58.4]], ['hpc', 334, 15, [77.4, 65.6]], ['log', 8, 16, [60.4, 60.2]]]]
+    ],
+    // what ties projects together: [hub, bubble] to [hub, bubble]
+    ties: [[0, 5, 2, 0, -0.16], [1, 5, 3, 2, 0.16], [2, 2, 3, 0, 0.22]],
+    // corners of the logo in drawing order, for the outline that opens
+    rings: [[[27.3, 57.8], [39.6, 66], [44.8, 58.4], [50, 66.2], [55.2, 58.4], [60.4, 66], [72.7, 57.8], [77.4, 65.6], [88.5, 49.5], [98, 64], [107, 79.5], [15, 79.5], [22, 67]],
+            [[43.6, 13.5], [56.4, 13.5], [56, 19], [56, 30], [69.2, 52], [60.4, 60.2], [55.2, 52.6], [50, 60.4], [44.8, 52.6], [39.6, 60.2], [30.8, 52], [44, 30], [44, 19]]]
+  };
   SCENES.sciascent = {
-    file: null, period: 15, still: 11.4,
+    file: null, period: 16, still: 7.55,
+    OPEN: 2.6, CLOSE: 12.2,
     init: function () {
-      var mol = [], ring = [];
-      for (var i = 0; i < 6; i++) { var a = i / 6 * Math.PI * 2; ring.push([Math.cos(a) * 1.4, Math.sin(a) * 1.4, 0]); }
-      mol = ring.concat([[2.9, 0, 0], [3.6, 1.2, 0], [3.6, -1.2, 0], [-2.9, 0, 0], [-3.6, 1.2, 0], [-3.6, -1.2, 0]]);
-      var el = 'CCCCCCCOOCOO';
-      return { mol: mol, el: el, bonds: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 6], [6, 7], [6, 8], [3, 9], [9, 10], [9, 11]] };
+      var P = {}, nodes = [], hubs = [];
+      ['ridge', 'cap', 'route', 'word', 'trail'].forEach(function (k) { P[k] = new Path2D(SCI[k]); });
+      SCI.hubs.forEach(function (H, k) {
+        var hub = { hub: true, k: k, name: H[0], x: H[1], y: H[2], at: H[3], r: 6.6, lag: k * 0.12, items: [] };
+        nodes.push(hub); hubs.push(hub);
+        H[4].forEach(function (b, i) {
+          var a = b[1] * Math.PI / 180;
+          var n = { k: k, i: i, kind: b[0], x: hub.x + Math.cos(a) * b[2], y: hub.y + Math.sin(a) * b[2], at: b[3], r: 2.75, lag: 0.25 + k * 0.1 + i * 0.07 };
+          nodes.push(n); hub.items.push(n);
+        });
+      });
+      return { P: P, nodes: nodes, hubs: hubs };
     },
     frame: function () { return null; },
+    // 0: closed logo, 1: open map, with a little overshoot when it opens
+    open: function (t, lag) {
+      if (t < this.CLOSE - 0.5) {
+        var v = win(t, this.OPEN + lag, this.OPEN + lag + 1.5);
+        return 1 - Math.pow(1 - v, 3) * Math.cos(v * 4.2);
+      }
+      return 1 - ease(win(t, this.CLOSE + lag * 0.7, this.CLOSE + lag * 0.7 + 1.4));
+    },
     overlay: function (S, t, ctx, w, h, T) {
-      var mod = Math.floor(t / 3) % 5, f = (t % 3) / 3;
-      var ph = Math.min(h * 0.86, w * 0.42), pw = ph * 0.49;
-      var cx = w / 2, cy = h * 0.53;
-      // two phones behind
-      [[-1, 0.86], [1, 0.86]].forEach(function (s, k) {
-        ctx.save();
-        ctx.translate(cx + s[0] * pw * 0.95, cy + ph * 0.04);
-        ctx.rotate(s[0] * 0.13); ctx.scale(s[1], s[1]);
-        phone(ctx, T, pw, ph, 0.45, (mod + (k ? 1 : 4)) % 5, 0.5, t, S);
-        ctx.restore();
+      var self = this, TAU = Math.PI * 2, per = this.period;
+      var u = Math.min(w / 160, h / 100), ox = w / 2 - 80 * u, oy = h / 2 - 50 * u;
+      var X = function (x) { return ox + x * u; }, Y = function (y) { return oy + y * u; };
+      var tint = function (n) { return hex(SCI.kinds[n.kind][T.light ? 1 : 0]); };
+      var g = this.open(t, t < 8 ? 0.15 : 0.95), map = clamp(g, 0, 1);
+
+      // the logo: large and centred when closed, the middle of the map when open
+      var mw = 74 + (31 - 74) * g, ms = mw / 96.9 * u, mx = X(80), my = Y(42 + (47 - 42) * g);
+      var LX = function (x) { return mx + (x - 61) * ms; }, LY = function (y) { return my + (y - 47.2) * ms; };
+
+      // where every node is now
+      S.nodes.forEach(function (n, i) {
+        var f = self.open(t, n.lag), wob = clamp(f, 0, 1);
+        n.f = f;
+        n.px = LX(n.at[0]) + (X(n.x) - LX(n.at[0])) * f + wob * u * 0.7 * Math.sin(TAU * (2 * t / per) + i * 1.9);
+        n.py = LY(n.at[1]) + (Y(n.y) - LY(n.at[1])) * f + wob * u * 0.7 * Math.cos(TAU * (3 * t / per) + i * 2.7);
       });
-      ctx.save(); ctx.translate(cx, cy - ph * 0.02);
-      phone(ctx, T, pw, ph, 1, mod, f, t, S);
+
+      // which project the light is visiting
+      var t0 = 5.0, each = 1.75, k = Math.floor((t - t0) / each), q = (t - t0) / each - k, on = k >= 0 && k < 4 ? k : -1;
+      var amt = on < 0 ? 0 : smooth(q / 0.16) * (1 - smooth((q - 0.86) / 0.14));
+      var dimOf = function (n) { return n.k === on ? 1 : 1 - 0.45 * amt; };
+
+      ridges(ctx, T, w, h, u, map);
+
+      // links appear once both ends are nearly in place
+      var tied = function (a, b) { return smooth((Math.min(a.f, b.f) - 0.55) / 0.4); };
+      ctx.save(); ctx.lineCap = 'round';
+      SCI.ties.forEach(function (e) {
+        var a = S.hubs[e[0]].items[e[1]], b = S.hubs[e[2]].items[e[3]];
+        var cx = (a.px + b.px) / 2 - (b.py - a.py) * e[4], cy = (a.py + b.py) / 2 + (b.px - a.px) * e[4];
+        ctx.strokeStyle = css(T.ink2, 0.75 * tied(a, b)); ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+        ctx.lineDashOffset = -t * 6;
+        ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.quadraticCurveTo(cx, cy, b.px, b.py); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      S.hubs.forEach(function (H) {
+        var a = smooth((H.f - 0.55) / 0.4), lit = H.k === on ? amt : 0;
+        if (a > 0.01) {
+          var p = linePath([[mx, my], [H.px, H.py]]);
+          neon(ctx, T, p, 0, w, 1.1, a * (0.5 + 0.5 * lit) * dimOf(H));
+        }
+        H.items.forEach(function (n) {
+          var v = tied(H, n); if (v < 0.01) return;
+          ctx.strokeStyle = css(tint(n), v * (T.light ? 0.6 : 0.5) * dimOf(n)); ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.moveTo(H.px, H.py); ctx.lineTo(n.px, n.py); ctx.stroke();
+          if (lit) {                              // the light runs outwards along the link
+            var s = ease(win(q, 0.24 + n.i * 0.035, 0.46 + n.i * 0.035));
+            if (s > 0) {
+              var ex = H.px + (n.px - H.px) * s, ey = H.py + (n.py - H.py) * s;
+              ctx.strokeStyle = css(tint(n), lit); ctx.lineWidth = 1.9;
+              ctx.beginPath(); ctx.moveTo(H.px, H.py); ctx.lineTo(ex, ey); ctx.stroke();
+              if (s < 1) glowDot(ctx, T, ex, ey, 1.7, tint(n), lit);
+            }
+          }
+        });
+        if (lit) {
+          var c = ease(win(q, 0.02, 0.24));
+          if (c > 0 && c < 1) glowDot(ctx, T, mx + (H.px - mx) * c, my + (H.py - my) * c, 2.2, neonAt(T, H.px / w), 1);
+        }
+      });
       ctx.restore();
-      tag(ctx, T, MODULES[mod].toUpperCase(), 16, h - 16, { color: T.ink });
-      tag(ctx, T, 'ANDROID  ·  WINDOWS', w - 16, h - 16, { align: 'right', alpha: 0.8 });
+
+      // the outline of the logo follows its corners while they leave
+      var trace = 1 - smooth(map / (t < 8 ? 0.5 : 0.12)), start = smooth(win(t, this.OPEN - 0.5, this.OPEN)) * (1 - smooth(win(t, per - 1.3, per - 0.5)));
+      if (trace * start > 0.01) SCI.rings.forEach(function (R) {
+        var pts = R.map(function (c) {
+          var n = S.nodes.filter(function (m) { return m.at[0] === c[0] && m.at[1] === c[1]; })[0];
+          return n ? [n.px, n.py] : [LX(c[0]), LY(c[1])];
+        });
+        var p = linePath(pts); p.closePath();
+        neon(ctx, T, p, LX(13), LX(108), 1.2, trace * start);
+      });
+
+      // the light climbs the route
+      var up = smooth(win(t, 0.35, 2.0)), fire = smooth(win(t, 1.85, 2.3)) * (1 - smooth(win(t, 2.6, 3.4)));
+      sciMark(ctx, T, S.P, LX, LY, ms, map, fire);
+      if (up > 0 && up < 1) {
+        for (var j = 7; j >= 0; j--) {
+          var z = up - j * 0.022; if (z <= 0) continue;
+          var c = along(SCI.climb, z);
+          glowDot(ctx, T, LX(c[0]), LY(c[1]), (j ? 1.5 : 2.5) * (1 - j * 0.08) * ms / 1.75, T.neonB, j ? 0.35 - j * 0.03 : 1);
+        }
+      }
+
+      // the name of the app, under the closed logo
+      var name = 1 - smooth(win(t, this.OPEN - 0.5, this.OPEN)) * (1 - smooth(win(t, per - 1.5, per - 0.6)));
+      if (name > 0.01) {
+        var ws = 62 * u / 251.3;
+        ctx.save(); ctx.globalAlpha = name; ctx.translate(X(80) - 31 * u, Y(83.5)); ctx.scale(ws, ws); ctx.translate(-128.7, 0);
+        ctx.fillStyle = T.light ? '#161B33' : '#F4F6FF'; ctx.fill(S.P.word); ctx.restore();
+      }
+
+      // nodes: sparks on the logo, bubbles and mountains on the map
+      var spark = smooth(win(t, this.OPEN - 0.6, this.OPEN)) * (1 - smooth(win(t, per - 1.0, per - 0.4)));
+      S.nodes.forEach(function (n) {
+        if (n.hub) return;
+        var f = clamp(n.f, 0, 1), lit = n.k === on ? amt * smooth(win(q, 0.44 + n.i * 0.035, 0.52 + n.i * 0.035)) : 0;
+        var r = (0.75 + (n.r - 0.75) * smooth(f)) * u * (1 + 0.2 * lit), a = spark * dimOf(n), c = tint(n);
+        if (a < 0.01) return;
+        bubble(ctx, T, n.px, n.py, r, c, a, n.kind, smooth((f - 0.5) / 0.4), lit);
+      });
+      S.hubs.forEach(function (H) {
+        var f = clamp(H.f, 0, 1), lit = H.k === on ? amt : 0, r = (0.9 + (H.r - 0.9) * smooth(f)) * u * (1 + 0.08 * lit);
+        if (spark < 0.01) return;
+        var arrive = H.k === on ? win(q, 0.2, 0.6) : 0;
+        if (arrive > 0 && arrive < 1) {
+          ctx.save(); ctx.globalAlpha = 0.7 * (1 - arrive); ctx.strokeStyle = css(neonAt(T, H.px / w)); ctx.lineWidth = 2.2 * (1 - arrive) + 0.4;
+          ctx.beginPath(); ctx.arc(H.px, H.py, r + 3 + 9 * u * (1 - Math.pow(1 - arrive, 3)), 0, TAU); ctx.stroke(); ctx.restore();
+        }
+        mountain(ctx, T, S.P, H.px, H.py, r, spark * dimOf(H), w, smooth((f - 0.3) / 0.5));
+        var a = smooth((f - 0.8) / 0.2) * (H.k === on ? 1 : 1 - 0.35 * amt);
+        if (a > 0.01) {
+          var size = clamp(4.3 * u, 9, 14);
+          ctx.save(); ctx.globalAlpha = a; ctx.lineJoin = 'round';
+          font(ctx, size, 650); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+          ctx.strokeStyle = T.light ? 'rgba(247,249,251,0.95)' : 'rgba(8,10,16,0.95)'; ctx.lineWidth = 4;
+          ctx.strokeText(H.name, H.px, H.py + r + size * 1.15);
+          ctx.fillStyle = css(T.ink); ctx.fillText(H.name, H.px, H.py + r + size * 1.15); ctx.restore();
+        }
+      });
+      var cap = smooth(win(map, 0.7, 1));
+      if (cap > 0.01 && w > 330) tag(ctx, T, 'PROJECT MAP', 16, h - 14, { color: T.ink, alpha: cap });
+      tag(ctx, T, 'ANDROID  ·  iOS  ·  WINDOWS  ·  macOS', w - 16, h - 14, { align: 'right', alpha: 0.8 * cap });
     }
   };
-  function rr(ctx, x, y, w, h, r) { var p = new Path2D(); p.roundRect ? p.roundRect(x, y, w, h, r) : p.rect(x, y, w, h); return p; }
-  function phone(ctx, T, pw, ph, alpha, mod, f, t, S) {
-    var x = -pw / 2, y = -ph / 2;
-    var body = rr(ctx, x, y, pw, ph, pw * 0.16);
-    ctx.save(); ctx.globalAlpha = alpha;
-    ctx.fillStyle = T.light ? '#f7f9fb' : '#0b0e14'; ctx.fill(body);
-    neon(ctx, T, body, x, x + pw, 1.4, alpha);
-    // screen
-    var sx = x + pw * 0.07, sy = y + ph * 0.05, sw = pw * 0.86, sh = ph * 0.9;
-    ctx.save(); ctx.clip(rr(ctx, sx, sy, sw, sh, pw * 0.11));
-    ctx.fillStyle = T.light ? '#eef1f5' : '#121620'; ctx.fillRect(sx, sy, sw, sh);
-    var ink = T.light ? T.ink : [0.9, 0.92, 0.95];
-    label(ctx, MODULES[mod], sx + sw * 0.09, sy + sh * 0.11, { size: Math.max(7, sw * 0.085), weight: 700, color: css(ink, 0.95) });
-    var line = function (yy, ww, a) { ctx.fillStyle = css(T.ink3, a || 0.6); ctx.fillRect(sx + sw * 0.09, yy, sw * 0.82 * ww, Math.max(1.5, sh * 0.012)); };
-    var top = sy + sh * 0.17, rowH = sh * 0.115;
-    var accent = function (k) { return neonAt(T, k / 4); };
-    if (mod === 0) {
-      for (var i = 0; i < 5; i++) {
-        var yy = top + i * rowH, done = f * 6 > i + 0.5;
-        ctx.strokeStyle = css(accent(i), 0.9); ctx.lineWidth = 1.2;
-        ctx.strokeRect(sx + sw * 0.09, yy, sh * 0.04, sh * 0.04);
-        if (done) { ctx.fillStyle = css(accent(i), 0.9); ctx.fillRect(sx + sw * 0.09 + 2, yy + 2, sh * 0.04 - 4, sh * 0.04 - 4); }
-        ctx.fillStyle = css(T.ink3, 0.7); ctx.fillRect(sx + sw * 0.25, yy + sh * 0.012, sw * (0.5 - 0.06 * (i % 3)), Math.max(1.5, sh * 0.014));
-      }
-    } else if (mod === 1) {
-      for (i = 0; i < 4; i++) {
-        var cy0 = top + i * rowH * 1.25 - f * rowH * 0.6;
-        ctx.fillStyle = T.light ? '#ffffff' : '#1a1f2b';
-        ctx.fill(rr(ctx, sx + sw * 0.07, cy0, sw * 0.86, rowH * 1.05, 4));
-        ctx.fillStyle = css(accent(i), 0.85); ctx.fillRect(sx + sw * 0.07, cy0, 2, rowH * 1.05);
-        ctx.fillStyle = css(T.ink3, 0.7); ctx.fillRect(sx + sw * 0.13, cy0 + rowH * 0.3, sw * 0.6, Math.max(1.5, sh * 0.013));
-        ctx.fillRect(sx + sw * 0.13, cy0 + rowH * 0.62, sw * 0.4, Math.max(1.5, sh * 0.013));
-      }
-    } else if (mod === 2) {
-      for (i = 0; i < 5; i++) {
-        var yj = top + i * rowH, prog = clamp(f * 1.6 - i * 0.12 + 0.2, 0, 1);
-        line(yj, 0.45, 0.7);
-        ctx.fillStyle = css(T.ink3, 0.25); ctx.fillRect(sx + sw * 0.09, yj + sh * 0.035, sw * 0.82, Math.max(2, sh * 0.018));
-        ctx.fillStyle = css(accent(i), 0.95); ctx.fillRect(sx + sw * 0.09, yj + sh * 0.035, sw * 0.82 * prog, Math.max(2, sh * 0.018));
-        glowDot(ctx, T, sx + sw * 0.86, yj + sh * 0.006, 1.6, prog >= 1 ? [0.27, 0.88, 0.7] : accent(i), 1);
-      }
-    } else if (mod === 3) {
-      var mcx = sx + sw / 2, mcy = sy + sh * 0.47, k = sw * 0.075;
-      var Rm = mul3(rotY(t * 1.1), rotX(0.5));
-      var pr = S.mol.map(function (p) { return app3(Rm, p); });
-      S.bonds.forEach(function (b) {
-        var p = pr[b[0]], q = pr[b[1]];
-        ctx.strokeStyle = css(T.ink3, 0.9); ctx.lineWidth = Math.max(1.5, k * 0.3);
-        ctx.beginPath(); ctx.moveTo(mcx + p[0] * k, mcy - p[1] * k); ctx.lineTo(mcx + q[0] * k, mcy - q[1] * k); ctx.stroke();
-      });
-      pr.map(function (p, i) { return [p, i]; }).sort(function (a, b) { return a[0][2] - b[0][2]; }).forEach(function (e) {
-        var p = e[0], c = elColor(S.el[e[1]]), r = k * (S.el[e[1]] === 'O' ? 0.48 : 0.52);
-        var gx = mcx + p[0] * k, gy = mcy - p[1] * k;
-        var g = ctx.createRadialGradient(gx - r * 0.35, gy - r * 0.35, r * 0.1, gx, gy, r);
-        g.addColorStop(0, css(mixc(c, [1, 1, 1], 0.4))); g.addColorStop(1, css(mixc(c, [0, 0, 0], 0.35)));
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(gx, gy, r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = css(neonAt(T, (gx - sx) / sw), 0.95); ctx.lineWidth = 1; ctx.stroke();
-      });
-      line(sy + sh * 0.76, 0.6, 0.5); line(sy + sh * 0.8, 0.4, 0.5);
-    } else {
-      var bx = sx + sw * 0.09, by = top, bwid = sw * 0.82, bh = sh * 0.3;
-      ctx.fillStyle = T.light ? '#ffffff' : '#1a1f2b'; ctx.fill(rr(ctx, bx, by, bwid, bh, 4));
-      var pts = [];
-      for (i = 0; i <= 20; i++) { var xx = i / 20; pts.push([bx + bwid * (0.08 + 0.84 * xx), by + bh * (0.75 - 0.5 * Math.exp(-Math.pow((xx - 0.5) / 0.18, 2)) + 0.1 * xx)]); }
-      var upto = Math.max(2, Math.round(pts.length * clamp(f * 1.5, 0, 1)));
-      neon(ctx, T, curvePath(pts.slice(0, upto)), bx, bx + bwid, 1.1);
-      for (i = 0; i < 6; i++) line(by + bh + sh * 0.05 + i * sh * 0.045, i % 3 === 2 ? 0.55 : 0.92, 0.5);
-    }
-    // tab bar
-    var ty = sy + sh * 0.92;
-    for (i = 0; i < 5; i++) {
-      var tx = sx + sw * (0.14 + i * 0.18);
-      if (i === mod) glowDot(ctx, T, tx, ty, 2.2, accent(i), 1);
-      else { ctx.fillStyle = css(T.ink3, 0.7); ctx.beginPath(); ctx.arc(tx, ty, 1.6, 0, Math.PI * 2); ctx.fill(); }
-    }
-    ctx.restore();
+  // point at fraction f of a smooth line through pts (Catmull-Rom)
+  function along(pts, f) {
+    var n = pts.length - 1, s = clamp(f, 0, 1) * n, i = Math.min(n - 1, Math.floor(s)), v = s - i;
+    var a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(n, i + 2)];
+    return [0, 1].map(function (k) {
+      return 0.5 * (2 * b[k] + (c[k] - a[k]) * v + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * v * v + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * v * v * v);
+    });
+  }
+  function brand(ctx, x0, y0, x1, y1) {
+    var g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, '#2EF2FF'); g.addColorStop(0.48, '#5B7CFF'); g.addColorStop(1, '#B44DFF');
+    return g;
+  }
+  // far ridges in thin neon lines, as behind the map of the app
+  function ridges(ctx, T, w, h, u, a) {
+    if (a < 0.01) return;
+    [[[0, 74], [22, 60], [40, 72], [62, 55], [84, 71], [104, 58], [126, 73], [146, 61], [160, 70]],
+     [[0, 90], [18, 80], [36, 91], [58, 76], [80, 90], [102, 79], [122, 91], [144, 78], [160, 88]]].forEach(function (R, i) {
+      var pts = R.map(function (p) { return [p[0] / 160 * w, h / 2 + (p[1] - 50) * u]; });
+      var fill = linePath(pts.concat([[w, h], [0, h]])); fill.closePath();
+      var g = ctx.createLinearGradient(0, h * 0.55, 0, h);
+      g.addColorStop(0, css(mixc(T.neonA, T.neonB, 0.45), (T.light ? 0.07 : 0.09) * a)); g.addColorStop(1, css(T.neonA, 0));
+      ctx.fillStyle = g; ctx.fill(fill);
+      neon(ctx, T, linePath(pts), 0, w, 0.8, (i ? 0.26 : 0.18) * a);
+    });
+  }
+  function sciMark(ctx, T, P, LX, LY, s, map, fire) {
+    var ink = T.light ? '#161B33' : '#F4F6FF', x = LX(61), y = LY(47.2);
+    ctx.save();
+    // light behind the flask, and darkness behind the whole mark so links end at its edge
+    var g = ctx.createRadialGradient(x, y, 0, x, y, 62 * s), glow = T.light ? 0.16 : 0.24;
+    g.addColorStop(0, css(mixc(T.neonA, T.neonB, 0.3), glow + 0.25 * fire)); g.addColorStop(1, css(T.neonA, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 62 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.translate(LX(0), LY(0)); ctx.scale(s, s);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = T.light ? 'rgba(247,249,251,' + 0.9 * map + ')' : 'rgba(8,10,16,' + 0.9 * map + ')'; ctx.lineWidth = 9;
+    ctx.stroke(P.cap); ctx.stroke(P.ridge);
+    ctx.lineWidth = 1.6;
+    ctx.fillStyle = ctx.strokeStyle = brand(ctx, 13, 58, 106, 76); ctx.fill(P.ridge); ctx.stroke(P.ridge);
+    neon(ctx, T, P.ridge, 13, 108, 0.9 / s, 0.55);
+    ctx.fillStyle = ctx.strokeStyle = ink; ctx.fill(P.cap); ctx.stroke(P.cap);
+    neon(ctx, T, P.cap, 30, 70, 0.9 / s, 0.45 + 0.55 * fire);
+    ctx.fillStyle = ink; ctx.fill(P.route);
     ctx.restore();
   }
+  // a project: the mountain medallion of the app
+  function mountain(ctx, T, P, x, y, r, a, w, detail) {
+    var poly = function (q) { ctx.beginPath(); q.forEach(function (p, i) { ctx[i ? 'lineTo' : 'moveTo'](x + p[0] * r, y + p[1] * r); }); ctx.closePath(); };
+    var c = neonAt(T, x / w), g = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 2);
+    ctx.save(); ctx.globalAlpha = a;
+    g.addColorStop(0, css(c, T.light ? 0.3 : 0.5)); g.addColorStop(1, css(c, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;                          // the disc stays opaque, so links do not show through
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = T.light ? '#ffffff' : '#0b0e14'; ctx.fill();
+    ctx.save(); ctx.clip(); ctx.globalAlpha = a * detail;
+    poly([[-1.1, 0.62], [-0.16, -0.46], [0.24, 0.06], [0.46, -0.14], [1.1, 0.62], [1.1, 1.1], [-1.1, 1.1]]);
+    ctx.fillStyle = brand(ctx, x - r, y, x + r, y + r * 0.5); ctx.fill();
+    ctx.fillStyle = T.light ? '#161B33' : '#F4F6FF';
+    poly([[-0.16, -0.46], [-0.45, -0.13], [-0.3, -0.02], [-0.2, -0.16], [-0.08, 0.02], [0.02, -0.12], [0.13, -0.08]]); ctx.fill();
+    ctx.translate(x, y); ctx.scale(r, r); ctx.fill(P.trail);
+    ctx.restore();
+    var ring = new Path2D(); ring.arc(x, y, r, 0, Math.PI * 2);
+    neon(ctx, T, ring, 0, w, 1.2, a);
+    ctx.restore();
+  }
+  // something that belongs to a project, with a small sign for its kind
+  function bubble(ctx, T, x, y, r, c, a, kind, sign, lit) {
+    ctx.save(); ctx.globalAlpha = a;
+    var R = r * (2.3 + 0.8 * lit), g = ctx.createRadialGradient(x, y, r * 0.5, x, y, R);
+    g.addColorStop(0, css(c, T.light ? 0.35 : 0.6)); g.addColorStop(1, css(c, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = css(mixc(T.light ? [0.95, 0.96, 0.98] : [0.05, 0.06, 0.09], c, a));
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    if (sign > 0.01) {
+      ctx.globalAlpha = a * sign; ctx.translate(x, y); ctx.scale(r, r);
+      ctx.strokeStyle = ctx.fillStyle = T.light ? '#ffffff' : '#0a0d14'; ctx.lineWidth = 0.17; ctx.lineCap = ctx.lineJoin = 'round';
+      ctx.stroke(SIGNS[kind] = SIGNS[kind] || new Path2D(SIGN[kind]));
+    }
+    ctx.restore();
+  }
+  var SIGNS = {}, SIGN = {
+    log: 'M-.4 -.45H.4V.45H-.4ZM-.15 -.15H.18M-.15 .13H.18',
+    pipe: 'M-.45 0H-.05M-.05 0C.1 0 .05 -.32 .42 -.32M-.05 0C.1 0 .05 .32 .42 .32',
+    prot: 'M-.4 .02L-.1 .32L.42 -.3',
+    idea: 'M-.16 .2C-.16 .08 -.34 0 -.34 -.2A.34 .34 0 0 1 .34 -.2C.34 0 .16 .08 .16 .2ZM-.12 .45H.12',
+    hpc: 'M-.42 -.38H.42V-.06H-.42ZM-.42 .1H.42V.42H-.42Z',
+    stock: 'M-.4 -.4H.4V.4H-.4ZM0 -.4V.4M-.4 0H.4',
+    assay: 'M-.42 -.45V.42H.45M-.32 .28C-.15 -.2 .05 -.28 .4 -.3',
+    paper: 'M-.33 -.46H.12L.34 -.24V.46H-.33ZM-.12 .06H.14'
+  };
 
   /* Preparing a QM/MM system (amylase): a selection sphere grows from the
      substrate, the residues it reaches appear as sticks, then the QM region

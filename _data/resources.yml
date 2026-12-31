@@ -90,12 +90,12 @@
 
 - slug: sciascent
   title: SciAscent
-  text: A research app for Android and Windows, for computational and experimental (bio)chemistry, with a lab notebook, literature hub, workbench, structure studio and paper kit.
+  text: A free research app for phones and computers, for computational and experimental (bio)chemistry. A lab notebook, literature hub, workbench, structure studio and paper kit share the same projects, work offline and need no account.
   category: software
-  tools: [Android, Windows]
+  tools: [Android, iOS, Windows, macOS]
   url: https://sciascent.github.io/
   image: sciascent.webp
-  alt: Three phones with neon edges cycling through the SciAscent suites, from the lab notebook to the paper kit
+  alt: The SciAscent logo, a flask that is also a mountain peak, in the middle of the project map of the app, with projects as mountains and their notes, runs and papers as coloured bubbles around them
   added: 2026-09-22
 
 - slug: qmmm-prep
